@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ics-honeynet-analysis"
+version = "0.1.0"
+description = "Low-interaction Modbus/TCP honeypot and an analysis pipeline that profiles probing sources and flags OT scanners."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Shashank Patil" }]
+keywords = ["ics", "ot", "modbus", "honeypot", "scada", "threat-intel"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+ics-honeynet = "ics_honeynet.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["ics_honeynet*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
